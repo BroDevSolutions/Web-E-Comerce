@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BroStore - E-Commerce Modern</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <i class="fas fa-store"></i> BroStore
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">
+                <i class="fas fa-home me-1"></i> Beranda
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#products">
+                <i class="fas fa-shopping-bag me-1"></i> Produk
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#categories">
+                <i class="fas fa-th-large me-1"></i> Kategori
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#checkout">
+                <i class="fas fa-credit-card me-1"></i> Checkout
+              </a>
+            </li>
+            <li class="nav-item">
+              <button
+                class="btn btn-link nav-link position-relative"
+                onclick="toggleCart()"
+              >
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6" data-aos="fade-right">
+            <h1 class="hero-title">BroStore</h1>
+            <p class="hero-subtitle">
+              Temukan produk berkualitas dengan harga terbaik. Belanja mudah,
+              aman, dan praktis dengan pembayaran via WhatsApp.
+            </p>
+            <div class="hero-buttons">
+              <a href="#products" class="btn-hero btn-hero-primary">
+                <i class="fas fa-shopping-bag me-2"></i> Belanja Sekarang
+              </a>
+              <a href="#categories" class="btn-hero btn-hero-outline">
+                <i class="fas fa-th-large me-2"></i> Lihat Kategori
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <img
+              src="https://picsum.photos/seed/ecommerce/600/400"
+              alt="Hero Image"
+              class="img-fluid rounded-4 shadow-lg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-5">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Kategori Produk</h2>
+        <div class="row g-4 mt-4">
+          <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+            <div
+              class="card category-card"
+              onclick="filterByCategory('elektronik')"
+            >
+              <div class="card-body text-center">
+                <i class="fas fa-laptop category-icon"></i>
+                <h5 class="mb-0">Elektronik</h5>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+            <div
+              class="card category-card"
+              onclick="filterByCategory('fashion')"
+            >
+              <div class="card-body text-center">
+                <i class="fas fa-tshirt category-icon"></i>
+                <h5 class="mb-0">Fashion</h5>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+            <div
+              class="card category-card"
+              onclick="filterByCategory('makanan')"
+            >
+              <div class="card-body text-center">
+                <i class="fas fa-utensils category-icon"></i>
+                <h5 class="mb-0">Makanan</h5>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+            <div
+              class="card category-card"
+              onclick="filterByCategory('kesehatan')"
+            >
+              <div class="card-body text-center">
+                <i class="fas fa-heartbeat category-icon"></i>
+                <h5 class="mb-0">Kesehatan</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Produk Terbaru</h2>
+
+        <!-- Filter Buttons -->
+        <div class="text-center mb-5" data-aos="fade-up">
+          <button class="btn-filter" onclick="showAllProducts()">
+            <i class="fas fa-th me-2"></i> Semua Produk
+          </button>
+          <button class="btn-filter" onclick="sortProducts('price-low')">
+            <i class="fas fa-sort-amount-down me-2"></i> Harga Terendah
+          </button>
+          <button class="btn-filter" onclick="sortProducts('price-high')">
+            <i class="fas fa-sort-amount-up me-2"></i> Harga Tertinggi
+          </button>
+        </div>
+
+        <div class="row g-4" id="productContainer">
+          <!-- Products will be dynamically inserted here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout" class="checkout-section">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Checkout</h2>
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-right">
+            <div class="card checkout-card">
+              <div class="card-body p-4">
+                <h4 class="mb-4">
+                  <i class="fas fa-user-circle me-2"></i> Informasi Pembeli
+                </h4>
+                <form id="checkoutForm">
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">
+                        <i class="fas fa-user me-1"></i> Nama Lengkap *
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="customerName"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">
+                        <i class="fab fa-whatsapp me-1"></i> Nomor WhatsApp *
+                      </label>
+                      <input
+                        type="tel"
+                        class="form-control"
+                        id="customerWA"
+                        placeholder="08xxxxxxxxxx"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="fas fa-map-marker-alt me-1"></i> Alamat Lengkap
+                      *
+                    </label>
+                    <textarea
+                      class="form-control"
+                      id="customerAddress"
+                      rows="3"
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="fas fa-sticky-note me-1"></i> Catatan Tambahan
+                      (Opsional)
+                    </label>
+                    <textarea
+                      class="form-control"
+                      id="customerNote"
+                      rows="2"
+                      placeholder="Contoh: Warna merah, ukuran XL"
+                    ></textarea>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4" data-aos="fade-left">
+            <div class="card summary-card">
+              <div class="card-body p-4">
+                <h4 class="mb-4">
+                  <i class="fas fa-receipt me-2"></i> Ringkasan Belanja
+                </h4>
+                <div id="checkoutSummary">
+                  <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Keranjang belanja kosong</p>
+                  </div>
+                </div>
+                <div
+                  class="d-grid gap-2 mt-4"
+                  id="checkoutButton"
+                  style="display: none"
+                >
+                  <button class="btn btn-checkout" onclick="processCheckout()">
+                    <i class="fab fa-whatsapp me-2"></i> Checkout via WhatsApp
+                    <span class="spinner" id="checkoutSpinner"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar">
+      <div class="cart-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">
+            <i class="fas fa-shopping-cart me-2"></i> Keranjang Belanja
+          </h4>
+          <button
+            class="btn btn-sm btn-outline-secondary rounded-circle"
+            onclick="toggleCart()"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div id="cartItems">
+        <!-- Cart items will be dynamically inserted here -->
+      </div>
+      <div class="p-4 border-top" id="cartFooter" style="display: none">
+        <h5 class="mb-3">
+          Total:
+          <span
+            class="float-end"
+            id="cartTotal"
+            style="color: var(--primary-color); font-weight: 700"
+            >Rp 0</span
+          >
+        </h5>
+        <button
+          class="btn btn-primary w-100 rounded-pill"
+          onclick="goToCheckout()"
+          style="
+            background: linear-gradient(
+              135deg,
+              var(--primary-color),
+              var(--accent-color)
+            );
+            border: none;
+          "
+        >
+          <i class="fas fa-credit-card me-2"></i> Lanjut ke Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h5 class="footer-title">
+              <i class="fas fa-store me-2"></i> BroStore
+            </h5>
+            <p class="text-white-50">
+              Toko online terpercaya dengan sistem pembayaran mudah via
+              WhatsApp.
+            </p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5 class="footer-title">Link Cepat</h5>
+            <div class="d-flex flex-column">
+              <a href="#home" class="footer-link">
+                <i class="fas fa-home me-2"></i> Beranda
+              </a>
+              <a href="#products" class="footer-link">
+                <i class="fas fa-shopping-bag me-2"></i> Produk
+              </a>
+              <a href="#checkout" class="footer-link">
+                <i class="fas fa-credit-card me-2"></i> Checkout
+              </a>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5 class="footer-title">Kontak</h5>
+            <div class="d-flex flex-column">
+              <span class="text-white-50 mb-2">
+                <i class="fab fa-whatsapp me-2"></i> +62 812-3456-7890
+              </span>
+              <span class="text-white-50">
+                <i class="fas fa-envelope me-2"></i> info@brostore.com
+              </span>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4 bg-white-50" />
+        <div class="text-center">
+          <p class="mb-0 text-white-50">
+            &copy; 2024 BroStore. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
